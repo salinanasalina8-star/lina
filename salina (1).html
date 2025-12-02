@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Jelajah Budaya Indonesia</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #fdf6e3, #fdd835);
+      margin: 0; padding: 20px;
+      color: #333;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #ffca28;
+      border: none;
+      border-radius: 8px;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #f9a825;
+    }
+    .option-btn {
+      display: block;
+      margin: 5px 0;
+      width: 100%;
+    }
+    input {
+      padding: 8px;
+      width: 95%;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .materi-section {
+      margin-bottom: 20px;
+      padding: 15px;
+      border-left: 4px solid #ffca28;
+      background-color: #fffef7;
+    }
+    .materi-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 10px 0;
+      display: block;
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress-bar {
+      height: 10px;
+      background-color: #e0e0e0;
+      border-radius: 5px;
+      margin: 10px 0;
+    }
+    .progress {
+      height: 100%;
+      background-color: #4caf50;
+      border-radius: 5px;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .timer {
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin: 10px 0;
+      color: #d32f2f;
+    }
+    .feedback {
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: center;
+      font-weight: bold;
+    }
+    .correct {
+      background-color: #c8e6c9;
+      color: #2e7d32;
+    }
+    .incorrect {
+      background-color: #ffcdd2;
+      color: #c62828;
+    }
+    .materi-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .materi-card {
+      background: #fff8e1;
+      border-radius: 10px;
+      padding: 15px;
+      width: 150px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+    }
+    .materi-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .materi-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .highlight {
+      background-color: #fff9c4;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+    /* Tombol keluar kuis */
+    .keluar-btn {
+      background-color: #f44336;
+      color: white;
+      margin-top: 10px;
+    }
+    .keluar-btn:hover {
+      background-color: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🌏 Jelajah Budaya Indonesia</h1>
+
+<div id="formIdentitas" class="card">
+  <h2>Identitas Dulu Yuk!</h2>
+  <label>Nama:</label><br>
+  <input type="text" id="nama"><br>
+  <label>Kelas:</label><br>
+  <input type="text" id="kelas"><br>
+  <button onclick="mulai()">Mulai Belajar</button>
+</div>
+
+<div id="menuMateri" class="card hidden">
+  <h2>📚 Pilih Materi Budaya Indonesia</h2>
+  <p>Pilih salah satu materi di bawah ini untuk mempelajari kekayaan budaya Indonesia:</p>
+  <div class="materi-list">
+    <div class="materi-card" onclick="bukaMateri('rumah-adat')">
+      <div class="materi-icon">🏠</div>
+      <div>Rumah Adat</div>
+    </div>
+    <div class="materi-card" onclick="bukaMateri('makanan-tradisional')">
+      <div class="materi-icon">🍛</div>
+      <div>Makanan Tradisional</div>
+    </div>
+    <div class="materi-card" onclick="bukaMateri('pakaian-daerah')">
+      <div class="materi-icon">👘</div>
+      <div>Pakaian Daerah</div>
+    </div>
+    <div class="materi-card" onclick="bukaMateri('tarian-tradisional')">
+      <div class="materi-icon">💃</div>
+      <div>Tarian Tradisional</div>
+    </div>
+    <div class="materi-card" onclick="bukaMateri('alat-musik')">
+      <div class="materi-icon">🎵</div>
+      <div>Alat Musik</div>
+    </div>
+    <div class="materi-card" onclick="bukaMateri('upacara-adat')">
+      <div class="materi-icon">🕯️</div>
+      <div>Upacara Adat</div>
+    </div>
+    <div class="materi-card" onclick="bukaMateri('senjata-tradisional')">
+      <div class="materi-icon">⚔️</div>
+      <div>Senjata Tradisional</div>
+    </div>
+  </div>
+  <div class="nav-buttons">
+    <button onclick="kembaliKeIdentitas()">Kembali</button>
+    <button onclick="mulaiKuis()">Lanjut ke Kuis</button>
+  </div>
+</div>
+
+<!-- Materi Rumah Adat -->
+<div id="materiRumahAdat" class="card hidden">
+  <h2>🏠 Rumah Adat Indonesia</h2>
+  <div class="materi-section">
+    <h3>Rumah Gadang (Sumatera Barat)</h3>
+    <p>Rumah tradisional Minangkabau dengan atap seperti tanduk kerbau. Rumah ini memiliki struktur tahan gempa dan digunakan untuk kegiatan adat. <span class="highlight">Gonjong</span> adalah sebutan untuk atap runcingnya.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Joglo (Jawa Tengah)</h3>
+    <p>Rumah tradisional Jawa dengan atap berbentuk limas yang memiliki nilai filosofis tinggi dalam tata ruangnya. Terdiri dari <span class="highlight">Pendopo</span> (ruang tamu), <span class="highlight">Pringgitan</span> (ruang pertunjukan), dan <span class="highlight">Dalem</span> (ruang keluarga).</p>
+  </div>
+  <div class="materi-section">
+    <h3>Tongkonan (Toraja, Sulawesi Selatan)</h3>
+    <p>Rumah adat dengan atap melengkung seperti perahu, melambangkan kendaraan menuju alam baka. Atapnya terbuat dari susunan bambu dan dihiasi dengan <span class="highlight">tanduk kerbau</span> di depan rumah.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Rumah Panjang (Kalimantan Barat)</h3>
+    <p>Rumah adat Dayak yang dihuni oleh beberapa keluarga sekaligus, mencerminkan nilai kebersamaan. Panjangnya bisa mencapai <span class="highlight">150 meter</span> dan dihuni oleh 30-50 keluarga.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Rumah Honai (Papua)</h3>
+    <p>Rumah tradisional Papua yang berbentuk bulat dengan atap jerami. Dibuat rendah untuk melindungi dari hawa dingin pegunungan dan biasanya digunakan oleh pria.</p>
+  </div>
+  <div class="nav-buttons">
+    <button onclick="kembaliKeMenu()">Kembali ke Menu</button>
+  </div>
+</div>
+
+<!-- Materi Makanan Tradisional -->
+<div id="materiMakanan" class="card hidden">
+  <h2>🍛 Makanan Tradisional Indonesia</h2>
+  <div class="materi-section">
+    <h3>Rendang (Minangkabau)</h3>
+    <p>Masakan daging yang dimasak lama dengan santan dan rempah-rempah, dinobatkan sebagai makanan terenak di dunia. Proses memasaknya bisa memakan waktu <span class="highlight">4-8 jam</span>.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Gudeg (Yogyakarta)</h3>
+    <p>Masakan nangka muda yang dimasak dengan santan, gula merah, dan rempah-rempah, biasanya disajikan dengan ayam dan telur. Memiliki rasa <span class="highlight">manis dan gurih</span> yang khas.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Pempek (Palembang)</h3>
+    <p>Makanan dari olahan ikan dan sagu yang disajikan dengan kuah cuka yang khas disebut <span class="highlight">cuko</span>. Variasi pempek antara lain kapal selam, lenjer, dan ada'an.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Sate (Madura)</h3>
+    <p>Daging yang ditusuk dan dibakar, disajikan dengan bumbu kacang atau kecap. Sate Madura terkenal dengan bumbu kacangnya yang <span class="highlight">kental dan manis</span>.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Bika Ambon (Medan)</h3>
+    <p>Kue tradisional dari Medan yang memiliki tekstur kenyal dan berlubang-lubang. Meski namanya "Ambom", kue ini justru berasal dari <span class="highlight">Medan, Sumatera Utara</span>.</p>
+  </div>
+  <div class="nav-buttons">
+    <button onclick="kembaliKeMenu()">Kembali ke Menu</button>
+  </div>
+</div>
+
+<!-- Materi Pakaian Daerah -->
+<div id="materiPakaian" class="card hidden">
+  <h2>👘 Pakaian Daerah Indonesia</h2>
+  <div class="materi-section">
+    <h3>Ulos (Sumatera Utara)</h3>
+    <p>Kain tenun tradisional Batak yang melambangkan kasih sayang dan sering digunakan dalam upacara adat. <span class="highlight">Ulos Ragidup</span> adalah jenis ulos tertinggi yang diberikan pada acara pernikahan.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Kebaya (Jawa)</h3>
+    <p>Blus tradisional yang sering dipadukan dengan kain batik, melambangkan keanggunan wanita Indonesia. Kebaya <span class="highlight">Kartini</span> adalah model kebaya yang paling terkenal.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Baju Bodo (Sulawesi Selatan)</h3>
+    <p>Baju tradisional Bugis-Makassar dengan lengan pendek dan warna-warna cerah. Merupakan salah satu <span class="highlight">busana tertua di dunia</span>.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Koteka (Papua)</h3>
+    <p>Penutup badan tradisional pria Papua yang terbuat dari labu air. Ukuran koteka menandakan <span class="highlight">status sosial</span> pemakainya.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Pakaian Adat Bali</h3>
+    <p>Untuk pria menggunakan <span class="highlight">udeng</span> (ikat kepala) dan <span class="highlight">saput</span> (kain), sedangkan wanita menggunakan <span class="highlight">kebaya</span> dan <span class="highlight">kamen</span>.</p>
+  </div>
+  <div class="nav-buttons">
+    <button onclick="kembaliKeMenu()">Kembali ke Menu</button>
+  </div>
+</div>
+
+<!-- Materi Tarian Tradisional -->
+<div id="materiTarian" class="card hidden">
+  <h2>💃 Tarian Tradisional Indonesia</h2>
+  <div class="materi-section">
+    <h3>Tari Saman (Aceh)</h3>
+    <p>Tarian yang menampilkan gerakan tangan dan tubuh yang cepat dan serempak, biasanya ditarikan oleh sekelompok pria. Ditetapkan sebagai <span class="highlight">Warisan Budaya Takbenda UNESCO</span> pada 2011.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Tari Kecak (Bali)</h3>
+    <p>Tarian yang dimainkan oleh puluhan penari laki-laki yang duduk melingkar sambil menyerukan "cak". Mengangkat cerita <span class="highlight">Ramayana</span> dan diciptakan pada tahun 1930-an.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Tari Pendet (Bali)</h3>
+    <p>Tarian penyambutan yang awalnya merupakan tari pemujaan di pura. Berbeda dengan tari Bali lainnya, Tari Pendet bisa ditarikan oleh <span class="highlight">semua orang</span>, baik penari profesional maupun biasa.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Tari Piring (Sumatera Barat)</h3>
+    <p>Tarian yang menggunakan piring sebagai properti, melambangkan rasa syukur atas hasil panen. Penari menari dengan piring di telapak tangan tanpa terjatuh.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Tari Reog (Ponorogo)</h3>
+    <p>Tarian yang menampilkan topeng kepala singa bermahkota bulu merak yang beratnya bisa mencapai <span class="highlight">50 kg</span>. Melambangkan perlawanan terhadap penjajah.</p>
+  </div>
+  <div class="nav-buttons">
+    <button onclick="kembaliKeMenu()">Kembali ke Menu</button>
+  </div>
+</div>
+
+<!-- Materi Alat Musik -->
+<div id="materiAlatMusik" class="card hidden">
+  <h2>🎵 Alat Musik Tradisional Indonesia</h2>
+  <div class="materi-section">
+    <h3>Angklung (Jawa Barat)</h3>
+    <p>Alat musik bambu yang dimainkan dengan cara digoyangkan, menghasilkan nada yang harmonis. Ditetapkan sebagai <span class="highlight">Warisan Budaya Dunia oleh UNESCO</span> pada 2010.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Gamelan (Jawa Tengah)</h3>
+    <p>Ensemble musik yang terdiri dari berbagai alat musik perkusi seperti gong, kenong, dan saron. Digunakan untuk mengiringi <span class="highlight">wayang kulit</span> dan pertunjukan tari.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Sasando (Nusa Tenggara Timur)</h3>
+    <p>Alat musik petik yang terbuat dari daun lontar dengan bentuk yang unik. Memiliki <span class="highlight">28-56 dawai</span> dan dimainkan dengan kedua tangan.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Tifa (Papua dan Maluku)</h3>
+    <p>Alat musik pukul yang terbuat dari kayu dan kulit hewan, mirip dengan gendang. Biasanya diukir dengan <span class="highlight">corak khas Papua</span>.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Kolintang (Sulawesi Utara)</h3>
+    <p>Alat musik pukul dari kayu yang disusun berderet. Bisa memainkan melodi, akor, dan bas secara bersamaan. Nama kolintang berasal dari bunyi <span class="highlight">"tong ting tang"</span>.</p>
+  </div>
+  <div class="nav-buttons">
+    <button onclick="kembaliKeMenu()">Kembali ke Menu</button>
+  </div>
+</div>
+
+<!-- Materi Upacara Adat Baru -->
+<div id="materiUpacaraAdat" class="card hidden">
+  <h2>🕯️ Upacara Adat Indonesia</h2>
+  <div class="materi-section">
+    <h3>Rambu Solo (Toraja)</h3>
+    <p>Upacara pemakaman yang meriah untuk mengantarkan arwah menuju alam baka. Semakin tinggi status sosial, semakin <span class="highlight">besar dan lama</span> upacara ini dilaksanakan.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Kasada (Tengger)</h3>
+    <p>Upacara persembahan kepada Sang Hyang Widhi yang dilakukan dengan melemparkan sesajen ke kawah Gunung Bromo. Dilaksanakan setahun sekali pada bulan <span class="highlight">Kasada</span>.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Seren Taun (Sunda)</h3>
+    <p>Upacara syukur atas hasil panen yang dilaksanakan setahun sekali. Puncaknya adalah <span class="highlight">ngadiukeun</span> (menempatkan) padi ke lumbung.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Ngaben (Bali)</h3>
+    <p>Upacara pembakaran jenazah dalam agama Hindu Bali untuk menyucikan roh dan mengembalikannya ke alam semesta. Dilakukan dengan <span class="highlight">wadah berbentuk lembu atau menara</span>.</p>
+  </div>
+  <div class="nav-buttons">
+    <button onclick="kembaliKeMenu()">Kembali ke Menu</button>
+  </div>
+</div>
+
+<!-- Materi Senjata Tradisional Baru -->
+<div id="materiSenjataTradisional" class="card hidden">
+  <h2>⚔️ Senjata Tradisional Indonesia</h2>
+  <div class="materi-section">
+    <h3>Kris (Jawa)</h3>
+    <p>Senjata tikam dengan bilah berkelok-kelok yang dipercaya memiliki kekuatan magis. Ditetapkan sebagai <span class="highlight">Warisan Budaya Dunia oleh UNESCO</span> pada 2005.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Mandau (Kalimantan)</h3>
+    <p>Parang tradisional suku Dayak yang dihiasi dengan ukiran dan bulu. Bilahnya terbuat dari <span class="highlight">batu gunung</span> yang ditempa secara tradisional.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Rencong (Aceh)</h3>
+    <p>Senjata tradisional Aceh berbentuk seperti huruf "L". Merupakan simbol <span class="highlight">perlawanan rakyat Aceh</span> terhadap penjajah.</p>
+  </div>
+  <div class="materi-section">
+    <h3>Kujang (Jawa Barat)</h3>
+    <p>Senjata khas Sunda dengan bentuk yang unik dan penuh filosofi. Melambangkan <span class="highlight">kekuatan dan perlindungan</span>.</p>
+  </div>
+  <div class="nav-buttons">
+    <button onclick="kembaliKeMenu()">Kembali ke Menu</button>
+  </div>
+</div>
+
+<div id="kuis" class="card hidden">
+  <h2>📝 Kuis Budaya Indonesia</h2>
+  <div class="timer" id="timer">Waktu: 30 detik</div>
+  <div class="progress-bar">
+    <div class="progress" id="progressBar"></div>
+  </div>
+  <p id="soal"></p>
+  <div id="pilihan"></div>
+  <div id="feedback" class="feedback hidden"></div>
+  <!-- Tombol Keluar Kuis -->
+  <button class="keluar-btn" onclick="keluarKuis()">Keluar Kuis</button>
+</div>
+
+<div id="konfirmasiKeluar" class="card hidden">
+  <h2>Konfirmasi Keluar Kuis</h2>
+  <p>Apakah Anda yakin ingin keluar dari kuis? Semua progres yang telah Anda kerjakan akan hilang.</p>
+  <div class="nav-buttons">
+    <button onclick="batalKeluar()">Batal</button>
+    <button class="keluar-btn" onclick="konfirmasiKeluar()">Ya, Keluar</button>
+  </div>
+</div>
+
+<div id="skorAkhir" class="card hidden">
+  <h2>🎉 Skor Akhir</h2>
+  <p id="hasilSkor"></p>
+  <p id="pesanSkor"></p>
+  <button onclick="kembaliKeMenuDariSkor()">Kembali ke Menu</button>
+  <button onclick="location.reload()">Ulangi</button>
+</div>
+
+<!-- Suara Benar dan Salah -->
+<audio id="benarSound" src="https://www.soundjay.com/buttons/sounds/button-4.mp3"></audio>
+<audio id="salahSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+<script>
+  let currentSoal = 0;
+  let skor = 0;
+  let waktu = 40;
+  let timerInterval;
+
+  const soalKuis = [
+    // Soal Rumah Adat
+    {
+      soal: "Apa nama rumah adat dari Sumatera Barat?",
+      pilihan: ["Joglo", "Rumah Gadang", "Limas", "Tongkonan"],
+      jawaban: "Rumah Gadang",
+      materi: "rumah-adat"
+    },
+    {
+      soal: "Rumah tradisional Jawa dengan atap limas disebut?",
+      pilihan: ["Rumah Gadang", "Joglo", "Tongkonan", "Honai"],
+      jawaban: "Joglo",
+      materi: "rumah-adat"
+    },
+    {
+      soal: "Rumah adat Toraja yang atapnya melengkung seperti perahu disebut?",
+      pilihan: ["Rumah Panjang", "Joglo", "Tongkonan", "Honai"],
+      jawaban: "Tongkonan",
+      materi: "rumah-adat"
+    },
+    {
+      soal: "Rumah tradisional Papua yang berbentuk bulat disebut?",
+      pilihan: ["Rumah Gadang", "Joglo", "Tongkonan", "Honai"],
+      jawaban: "Honai",
+      materi: "rumah-adat"
+    },
+    {
+      soal: "Fungsi utama rumah adat biasanya untuk?",
+      pilihan: ["Tempat tinggal modern", "Acara adat", "Hotel mewah", "Pusat perbelanjaan"],
+      jawaban: "Acara adat",
+      materi: "rumah-adat"
+    },
+
+    // Soal Makanan Tradisional
+    {
+      soal: "Rendang berasal dari daerah mana?",
+      pilihan: ["Bali", "Minangkabau", "Jawa Timur", "Sulawesi"],
+      jawaban: "Minangkabau",
+      materi: "makanan-tradisional"
+    },
+    {
+      soal: "Makanan khas Yogyakarta dari nangka muda adalah?",
+      pilihan: ["Rendang", "Gudeg", "Pempek", "Sate"],
+      jawaban: "Gudeg",
+      materi: "makanan-tradisional"
+    },
+    {
+      soal: "Pempek adalah makanan khas dari?",
+      pilihan: ["Palembang", "Medan", "Bandung", "Surabaya"],
+      jawaban: "Palembang",
+      materi: "makanan-tradisional"
+    },
+    {
+      soal: "Sate yang terkenal dengan bumbu kacangnya berasal dari?",
+      pilihan: ["Madura", "Bali", "Padang", "Jakarta"],
+      jawaban: "Madura",
+      materi: "makanan-tradisional"
+    },
+    {
+      soal: "Bika Ambon meski namanya Ambon, sebenarnya berasal dari?",
+      pilihan: ["Medan", "Jakarta", "Surabaya", "Bandung"],
+      jawaban: "Medan",
+      materi: "makanan-tradisional"
+    },
+
+    // Soal Pakaian Daerah
+    {
+      soal: "Apa nama kain tradisional dari Batak?",
+      pilihan: ["Songket", "Ulos", "Batik", "Tapis"],
+      jawaban: "Ulos",
+      materi: "pakaian-daerah"
+    },
+    {
+      soal: "Pakaian adat Bali untuk pria menggunakan ikat kepala yang disebut?",
+      pilihan: ["Blangkon", "Udeng", "Iket", "Destar"],
+      jawaban: "Udeng",
+      materi: "pakaian-daerah"
+    },
+    {
+      soal: "Baju Bodo adalah pakaian tradisional dari suku?",
+      pilihan: ["Jawa", "Bugis-Makassar", "Batak", "Dayak"],
+      jawaban: "Bugis-Makassar",
+      materi: "pakaian-daerah"
+    },
+    {
+      soal: "Koteka adalah pakaian tradisional dari?",
+      pilihan: ["Papua", "Bali", "Jawa", "Sumatera"],
+      jawaban: "Papua",
+      materi: "pakaian-daerah"
+    },
+    {
+      soal: "Kebaya sering dipadukan dengan kain?",
+      pilihan: ["Jeans", "Batik", "Sutra", "Katun"],
+      jawaban: "Batik",
+      materi: "pakaian-daerah"
+    },
+
+    // Soal Tarian Tradisional
+    {
+      soal: "Tari Saman berasal dari provinsi mana?",
+      pilihan: ["Aceh", "Jawa Tengah", "Sulawesi Selatan", "Papua"],
+      jawaban: "Aceh",
+      materi: "tarian-tradisional"
+    },
+    {
+      soal: "Tari yang menggunakan piring sebagai properti disebut?",
+      pilihan: ["Tari Saman", "Tari Kecak", "Tari Piring", "Tari Pendet"],
+      jawaban: "Tari Piring",
+      materi: "tarian-tradisional"
+    },
+    {
+      soal: "Tari Kecak mengangkat cerita dari?",
+      pilihan: ["Mahabharata", "Ramayana", "Arjuna Wiwaha", "Bharatayuda"],
+      jawaban: "Ramayana",
+      materi: "tarian-tradisional"
+    },
+    {
+      soal: "Tari Reog berasal dari?",
+      pilihan: ["Ponorogo", "Bali", "Aceh", "Medan"],
+      jawaban: "Ponorogo",
+      materi: "tarian-tradisional"
+    },
+    {
+      soal: "Tari Pendet awalnya merupakan tari?",
+      pilihan: ["Penyambutan", "Pemujaan", "Peperangan", "Panen"],
+      jawaban: "Pemujaan",
+      materi: "tarian-tradisional"
+    },
+
+    // Soal Alat Musik
+    {
+      soal: "Alat musik Angklung berasal dari daerah mana?",
+      pilihan: ["Jawa Barat", "Bali", "Sumatera Utara", "Kalimantan"],
+      jawaban: "Jawa Barat",
+      materi: "alat-musik"
+    },
+    {
+      soal: "Alat musik Sasando berasal dari pulau mana?",
+      pilihan: ["Jawa", "Sumatera", "Rote", "Bali"],
+      jawaban: "Rote",
+      materi: "alat-musik"
+    },
+    {
+      soal: "Ensemble musik tradisional Jawa disebut?",
+      pilihan: ["Angklung", "Gamelan", "Kolintang", "Sasando"],
+      jawaban: "Gamelan",
+      materi: "alat-musik"
+    },
+    {
+      soal: "Alat musik Tifa berasal dari daerah?",
+      pilihan: ["Papua dan Maluku", "Jawa dan Bali", "Sumatera dan Kalimantan", "Sulawesi dan NTT"],
+      jawaban: "Papua dan Maluku",
+      materi: "alat-musik"
+    },
+    {
+      soal: "Kolintang adalah alat musik dari?",
+      pilihan: ["Sulawesi Utara", "Jawa Barat", "Bali", "Sumatera Selatan"],
+      jawaban: "Sulawesi Utara",
+      materi: "alat-musik"
+    },
+
+    // Soal Upacara Adat Baru
+    {
+      soal: "Rambu Solo adalah upacara adat dari?",
+      pilihan: ["Toraja", "Bali", "Jawa", "Papua"],
+      jawaban: "Toraja",
+      materi: "upacara-adat"
+    },
+    {
+      soal: "Upacara Kasada dilakukan di daerah?",
+      pilihan: ["Tengger", "Toraja", "Bali", "Dayak"],
+      jawaban: "Tengger",
+      materi: "upacara-adat"
+    },
+    {
+      soal: "Upacara Ngaben adalah tradisi dari?",
+      pilihan: ["Bali", "Jawa", "Sumatera", "Kalimantan"],
+      jawaban: "Bali",
+      materi: "upacara-adat"
+    },
+    {
+      soal: "Seren Taun adalah upacara syukur dari suku?",
+      pilihan: ["Sunda", "Jawa", "Batak", "Bugis"],
+      jawaban: "Sunda",
+      materi: "upacara-adat"
+    },
+
+    // Soal Senjata Tradisional Baru
+    {
+      soal: "Kris adalah senjata tradisional dari?",
+      pilihan: ["Jawa", "Sumatera", "Kalimantan", "Papua"],
+      jawaban: "Jawa",
+      materi: "senjata-tradisional"
+    },
+    {
+      soal: "Mandau adalah senjata tradisional suku?",
+      pilihan: ["Dayak", "Batak", "Jawa", "Bugis"],
+      jawaban: "Dayak",
+      materi: "senjata-tradisional"
+    },
+    {
+      soal: "Rencong adalah senjata tradisional dari?",
+      pilihan: ["Aceh", "Bali", "Papua", "Maluku"],
+      jawaban: "Aceh",
+      materi: "senjata-tradisional"
+    },
+    {
+      soal: "Kujang adalah senjata khas dari?",
+      pilihan: ["Jawa Barat", "Jawa Tengah", "Jawa Timur", "Bali"],
+      jawaban: "Jawa Barat",
+      materi: "senjata-tradisional"
+    }
+  ];
+
+  function mulai() {
+    const nama = document.getElementById('nama').value.trim();
+    const kelas = document.getElementById('kelas').value.trim();
+    if (nama === '' || kelas === '') {
+      alert("Isi nama dan kelas dulu ya!");
+    } else {
+      document.getElementById('formIdentitas').classList.add('hidden');
+      document.getElementById('menuMateri').classList.remove('hidden');
+    }
+  }
+
+  function kembaliKeIdentitas() {
+    document.getElementById('menuMateri').classList.add('hidden');
+    document.getElementById('formIdentitas').classList.remove('hidden');
+  }
+
+  function bukaMateri(jenis) {
+    document.getElementById('menuMateri').classList.add('hidden');
+    
+    if (jenis === 'rumah-adat') {
+      document.getElementById('materiRumahAdat').classList.remove('hidden');
+    } else if (jenis === 'makanan-tradisional') {
+      document.getElementById('materiMakanan').classList.remove('hidden');
+    } else if (jenis === 'pakaian-daerah') {
+      document.getElementById('materiPakaian').classList.remove('hidden');
+    } else if (jenis === 'tarian-tradisional') {
+      document.getElementById('materiTarian').classList.remove('hidden');
+    } else if (jenis === 'alat-musik') {
+      document.getElementById('materiAlatMusik').classList.remove('hidden');
+    } else if (jenis === 'upacara-adat') {
+      document.getElementById('materiUpacaraAdat').classList.remove('hidden');
+    } else if (jenis === 'senjata-tradisional') {
+      document.getElementById('materiSenjataTradisional').classList.remove('hidden');
+    }
+  }
+
+  function kembaliKeMenu() {
+    document.getElementById('materiRumahAdat').classList.add('hidden');
+    document.getElementById('materiMakanan').classList.add('hidden');
+    document.getElementById('materiPakaian').classList.add('hidden');
+    document.getElementById('materiTarian').classList.add('hidden');
+    document.getElementById('materiAlatMusik').classList.add('hidden');
+    document.getElementById('materiUpacaraAdat').classList.add('hidden');
+    document.getElementById('materiSenjataTradisional').classList.add('hidden');
+    document.getElementById('menuMateri').classList.remove('hidden');
+  }
+
+  function mulaiKuis() {
+    document.getElementById('menuMateri').classList.add('hidden');
+    document.getElementById('kuis').classList.remove('hidden');
+    mulaiTimer();
+    tampilkanSoal();
+  }
+
+  function mulaiTimer() {
+    waktu = 30;
+    document.getElementById('timer').textContent = `Waktu: ${waktu} detik`;
+    
+    timerInterval = setInterval(() => {
+      waktu--;
+      document.getElementById('timer').textContent = `Waktu: ${waktu} detik`;
+      
+      if (waktu <= 0) {
+        clearInterval(timerInterval);
+        lanjutSoal();
+      }
+    }, 1000);
+  }
+
+  function tampilkanSoal() {
+    const soal = soalKuis[currentSoal];
+    document.getElementById('soal').innerText = `Soal ${currentSoal + 1}: ${soal.soal}`;
+    const pilihanDiv = document.getElementById('pilihan');
+    pilihanDiv.innerHTML = '';
+    soal.pilihan.forEach(pil => {
+      const btn = document.createElement('button');
+      btn.innerText = pil;
+      btn.className = "option-btn";
+      btn.onclick = () => cekJawaban(pil);
+      pilihanDiv.appendChild(btn);
+    });
+    
+    // Update progress bar
+    const progress = ((currentSoal) / soalKuis.length) * 100;
+    document.getElementById('progressBar').style.width = `${progress}%`;
+    
+    // Reset timer
+    clearInterval(timerInterval);
+    mulaiTimer();
+    
+    // Sembunyikan feedback
+    document.getElementById('feedback').classList.add('hidden');
+  }
+
+  function cekJawaban(pilihan) {
+    const benar = soalKuis[currentSoal].jawaban;
+    const feedbackDiv = document.getElementById('feedback');
+    
+    if (pilihan === benar) {
+      skor++;
+      document.getElementById('benarSound').play();
+      feedbackDiv.textContent = "✅ Benar! Jawaban kamu tepat.";
+      feedbackDiv.className = "feedback correct";
+    } else {
+      document.getElementById('salahSound').play();
+      feedbackDiv.textContent = `❌ Salah! Jawaban yang benar adalah: ${benar}`;
+      feedbackDiv.className = "feedback incorrect";
+    }
+    
+    feedbackDiv.classList.remove('hidden');
+    
+    clearInterval(timerInterval);
+    setTimeout(lanjutSoal, 2000);
+  }
+
+  function lanjutSoal() {
+    currentSoal++;
+    if (currentSoal < soalKuis.length) {
+      tampilkanSoal();
+    } else {
+      tampilkanSkor();
+    }
+  }
+
+  function tampilkanSkor() {
+    document.getElementById('kuis').classList.add('hidden');
+    document.getElementById('skorAkhir').classList.remove('hidden');
+    document.getElementById('hasilSkor').innerText = `Skor kamu: ${skor} dari ${soalKuis.length}`;
+    
+    // Berikan pesan berdasarkan skor
+    const persentase = (skor / soalKuis.length) * 100;
+    let pesan = "";
+    if (persentase >= 90) {
+      pesan = "Luar biasa! Pengetahuanmu tentang budaya Indonesia sangat mengagumkan!";
+    } else if (persentase >= 70) {
+      pesan = "Bagus! Kamu sudah cukup memahami budaya Indonesia.";
+    } else if (persentase >= 50) {
+      pesan = "Cukup baik, tapi masih perlu belajar lebih banyak tentang budaya Indonesia.";
+    } else {
+      pesan = "Yuk, pelajari lagi materi budaya Indonesia!";
+    }
+    document.getElementById('pesanSkor').innerText = pesan;
+  }
+
+  // Fungsi untuk keluar kuis
+  function keluarKuis() {
+    document.getElementById('kuis').classList.add('hidden');
+    document.getElementById('konfirmasiKeluar').classList.remove('hidden');
+  }
+
+  // Fungsi untuk membatalkan keluar kuis
+  function batalKeluar() {
+    document.getElementById('konfirmasiKeluar').classList.add('hidden');
+    document.getElementById('kuis').classList.remove('hidden');
+  }
+
+  // Fungsi untuk konfirmasi keluar kuis
+  function konfirmasiKeluar() {
+    // Reset semua variabel kuis
+    currentSoal = 0;
+    skor = 0;
+    clearInterval(timerInterval);
+    
+    document.getElementById('konfirmasiKeluar').classList.add('hidden');
+    document.getElementById('menuMateri').classList.remove('hidden');
+  }
+
+  // Fungsi untuk kembali ke menu dari skor akhir
+  function kembaliKeMenuDariSkor() {
+    document.getElementById('skorAkhir').classList.add('hidden');
+    document.getElementById('menuMateri').classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
